@@ -15,7 +15,8 @@ typedef struct {
 multivector make_zero();
 
 /*
- * multiply 2 multivector (a * b)
+ * multiply 2 multivector (ab)
+ * ab = (a dot b) + (a wedge b)
  * @param a multivector
  * @param b another multivector
  */
@@ -39,5 +40,10 @@ multivector make_rotor(double b12, double b23, double b31, double theta);
  * @param q your rotor
  */
 multivector rotate(multivector q, multivector a);
+
+/*
+ * simulate the program (basically main program)
+ */
+void simulate(main);
 
 #endif
