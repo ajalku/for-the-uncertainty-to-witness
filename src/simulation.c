@@ -11,7 +11,8 @@ void simulate(void) {
     printf("failed to create result.csv!");
     return;
   }
-  fprintf(fp, "state,step,x,y,z,P0,P1\n");
+  fprintf(fp,
+          "state,step,x_ga,y_ga,z_ga,x_pauli,y_pauli,z_pauli,error,P0,P1\n");
 
   int steps = 30;
   int global_step = 0;
@@ -49,6 +50,7 @@ void simulate(void) {
   for (int i = 1; i <= steps; i++) {
     v = rotate(dR2, v);
     q = mat_mul_qubit(dU2, q);
+    qubit_to_bloch(q, &bx, &by, &bz);
     err = sqrt(pow(v.e1 - bx, 2) + pow(v.e2 - by, 2) + pow(v.e3 - bz, 2));
     fprintf(fp, "PhaseShift,%d,%.8f,%.8f,%.8f,%.8f,%.8f,%.8f,%.2e,%.6f,%.6f\n",
             global_step++, v.e1, v.e2, v.e3, bx, by, bz, err, (1 + v.e3) / 2,
