@@ -18,8 +18,8 @@ build: $(SRCS) $(HEADERS)
 run: build
 	cd src && ../$(TARGET)
 
-# plot:
-#	python3 $(PY_SCRIPT)
+plot:
+	python3 src/$(PY_SCRIPT)
 
 clean:
 	rm -f $(TARGET) $(CSV)
