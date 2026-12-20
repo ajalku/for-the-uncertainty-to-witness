@@ -12,7 +12,7 @@ qubit mat_mul_qubit(mat2 U, qubit q) {
 mat2 rot_y(double theta) {
   double c = cos(theta / 2);
   double s = sin(theta / 2);
-  mat2 U = {{{c, -s}, {s, -c}}};
+  mat2 U = {{{c, s}, {s, -c}}};
   return U;
 }
 

@@ -1,4 +1,4 @@
-#include "bloch.h"
+#include "simulation.h"
 #include <stdio.h>
 
 int main(void) {
