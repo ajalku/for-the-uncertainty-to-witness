@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.14.0 (TeX Live 2022/dev/Debian)  (format=lualatex 2026.12.19)  20 DEC 2026 15:14
+This is LuaHBTeX, Version 1.14.0 (TeX Live 2022/dev/Debian)  (format=lualatex 2026.12.19)  20 DEC 2026 21:51
  restricted system commands enabled.
 **docs.tex
 (./docs.tex
@@ -466,35 +466,40 @@ Non-PDF special ignored!{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}
 
 ]
 
-LaTeX Warning: Citation `b7' on page 2 undefined on input line 152.
+LaTeX Warning: Citation `b7' on page 2 undefined on input line 153.
 
 
-LaTeX Warning: Reference `fig' on page 2 undefined on input line 188.
+LaTeX Warning: Reference `fig' on page 2 undefined on input line 189.
 
 [2]
 
-LaTeX Warning: Citation `b2' on page 3 undefined on input line 227.
-
-
-LaTeX Warning: Citation `b3' on page 3 undefined on input line 228.
-
-
-LaTeX Warning: Citation `b3' on page 3 undefined on input line 228.
-
-
-LaTeX Warning: Citation `b3' on page 3 undefined on input line 228.
+LaTeX Warning: Citation `b2' on page 3 undefined on input line 228.
 
 
 LaTeX Warning: Citation `b3' on page 3 undefined on input line 229.
 
 
-LaTeX Warning: Citation `b4' on page 3 undefined on input line 237.
+LaTeX Warning: Citation `b3' on page 3 undefined on input line 229.
 
 
-LaTeX Warning: Citation `b5' on page 3 undefined on input line 238.
+LaTeX Warning: Citation `b3' on page 3 undefined on input line 229.
 
 
-LaTeX Warning: Citation `b6' on page 3 undefined on input line 243.
+LaTeX Warning: Citation `b3' on page 3 undefined on input line 230.
+
+
+LaTeX Warning: Citation `b4' on page 3 undefined on input line 238.
+
+
+LaTeX Warning: Citation `b5' on page 3 undefined on input line 239.
+
+
+LaTeX Warning: Citation `b6' on page 3 undefined on input line 244.
+
+
+Overfull \hbox (31.80157pt too wide) in paragraph at lines 257--266
+ [] 
+ []
 
 
 ** Conference Paper **
@@ -507,9 +512,7 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[3
-
-] (./docs.aux)
+[3] (./docs.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
@@ -520,15 +523,14 @@ LaTeX Warning: There were undefined references.
 
 Here is how much of LuaTeX's memory you used:
  7433 strings out of 477805
- 156270,552014 words of node,token memory allocated
+ 156269,552014 words of node,token memory allocated
  507 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 8 attribute, 55 glue_spec,
  8 attribute_list, 1 write nodes
-   avail lists: 1:1,2:737,3:274,4:60,5:1147,6:75,7:15732,8:7,9:548,10:21,11:1134
-
+   avail lists: 2:585,3:267,4:56,5:1218,6:84,7:16782,8:7,9:617,10:21,11:1252
  27929 multiletter control sequences out of 65536+600000
  116 fonts using 13846719 bytes
- 68i,11n,84p,653b,334s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 68i,12n,84p,653b,334s stack positions out of 5000i,500n,10000p,200000b,80000s
 </usr/share/texmf/fonts/opentype/public/lm/lmmono10-regular.otf></usr/share/texm
 f/fonts/opentype/public/tex-gyre/texgyretermes-bold.otf></usr/share/texmf/fonts/
 opentype/public/tex-gyre/texgyretermes-bolditalic.otf></usr/share/texmf/fonts/op
@@ -539,7 +541,7 @@ ublic/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
 sfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
 /cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.
 pfb>
-Output written on docs.pdf (3 pages, 87013 bytes).
+Output written on docs.pdf (3 pages, 88564 bytes).
 
 PDF statistics: 69 PDF objects out of 1000 (max. 8388607)
  43 compressed objects within 1 object stream

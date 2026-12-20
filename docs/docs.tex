@@ -32,6 +32,7 @@
 }
 
 \maketitle
+\thispagestyle{fancy}
 
 \begin{abstract}
 This document is a model and instructions for \LaTeX.
@@ -51,7 +52,7 @@ However, there are several problems hidden under these representation. They cann
 
 One of the well-known tool that covers this problem is the Bloch Sphere representation. Named after the physician Felix Bloch, this tool can visualize the qubit state; the qubit states are represented as coordinates of point on the sphere's surface. The properties of two-level qubit states are often found as difficult to understand. Visualization by Bloch Sphere can be a crucial path to understand a single-qubit state, which includes the operations that can be solved using single-qubit gates and the mixed state through the density matrix [2].
 
-This paper analyzes
+In this paper, we will walk through the intuitive geometric formula--qubit modeling and visualization of three-steps qubit evolution (Superposition, Phase Shift, and Pauli-X) on Bloch Sphere, borrowing the rotor and bivector concept from geometry algebra without relying on complex and abstract imaginary number (\(i\)). Furthermore, this paper will demonstrates the implementation of simulation engine with C language an
 
 
 
@@ -245,6 +246,23 @@ citation first, followed by the original foreign-language citation \cite{b6}.
 \begin{thebibliography}{00}
 \bibitem{b1} National Institute of Standards and Technology, “Quantum Computing Explained,” NIST. [Online]. Available: https://www.nist.gov/quantum-information-science/quantum-computing-explained. [Accessed: Dec. 20, 2026].
 \end{thebibliography}
+
+\begin{center}
+  STATEMENT
+\end{center}
+\noindent I hereby declare that this paper is my own work, not a paraphrase or translation of someone else's paper, and not plagiarism.
+
+\vspace{1.2em}
+
+\noindent\hfill
+\begin{minipage}[t]{0.55\textwidth}
+  \begin{flushright}
+    Bandung, 22 Desember 2026\\[0.6em]
+    % \includegraphics[width=0.55\textwidth]{signature.png}\\[0.6em]
+    \textbf{Ravinka Fathia Adinegara}\\
+    \textbf{NIM: 13525103}
+  \end{flushright}
+\end{minipage}
 
 \vspace{12pt}
 \color{red}
