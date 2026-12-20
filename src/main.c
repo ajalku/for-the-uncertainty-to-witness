@@ -3,5 +3,6 @@
 
 int main(void) {
   simulate();
+  benchmark();
   return 0;
 }
