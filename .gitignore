@@ -1,2 +1,5 @@
 *.o
 *.exe
+
+bloch_benchmark
+bloch_benchmark.exe
