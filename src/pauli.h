@@ -26,7 +26,7 @@ mat2 rot_y(double theta);
 
 /*
  * rotation matrix for y-axis
- * Rz(theta) = cos(t/2)*I - i*sin(t/2)*sigma-z
+ * Rz(theta) = cos(t/2)*I - I*sin(t/2)*sigma-z
  * @param theta rotation angle
  */
 mat2 rot_z(double theta);
