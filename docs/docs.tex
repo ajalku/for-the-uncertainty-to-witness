@@ -20,6 +20,7 @@
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{hyperref}
+\usepackage{booktabs}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \begin{document}
@@ -32,16 +33,17 @@
 \textit{Program Studi Teknik Informatika}\\
 \textit{Sekolah Teknik Elektro dan Informatika}\\
 \textit{Institut Teknologi Bandung, Jl. Ganesha 10 Bandung 40132, Indonesia} \\
-\textit{\textsuperscript{1}13525103@std.stei.itb.ac.id, \textsuperscript{2}ravinkaadinegara@gmail.com}}
+\textit{\textsuperscript{1}\href{mailto:13525103@std.stei.itb.ac.id}{13525103@std.stei.itb.ac.id}, \textsuperscript{2}\href{mailto:ravinkaadinegara@gmail.com}{ravinkaadinegara@gmail.com}}}
 }
 
 \maketitle
 \thispagestyle{fancy}
 
 \begin{abstract}
-This document is a model and instructions for \LaTeX.
-This and the IEEEtran.cls file define the components of your paper [title, text, heads, etc.]. *CRITICAL: Do Not Use Symbols, Special Characters, Footnotes, 
-or Math in Paper Title or Abstract.
+% This document is a model and instructions for \LaTeX.
+% This and the IEEEtran.cls file define the components of your paper [title, text, heads, etc.]. *CRITICAL: Do Not Use Symbols, Special Characters, Footnotes, 
+% or Math in Paper Title or Abstract.
+There are a lot of tools to represent the two-state of two-level (single) qubit, consider the Pauli matrices and the standard Dirac notation. However, it is still rather difficult to imagine how would the qubit states differ from the classical bit, especially with different states and its probability. In this paper, we walk through the three states of qubit (superposition, phase shift, and the Pauli-X) utilizing the Bloch sphere, including a C-program that simulating the movement of a qubit and a Python script as a helper to visualize the movement. The program achieves error under \(1 \times 10^{-15}\) for every loop comparing to the Pauli matrices method, proving the similarities between the two method. The program may need to be optimized in the future to improve its performance.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -136,7 +138,7 @@ Therefore, the probability of 0 (\(P(\ket{0})\)) and the probability of 1 (\(P(\
 \end{equation}
 
 \subsection{Qubit Evolution}
-The state of a quantum mechanical system (\(\ket{\phi}\)) will change with time, known as the \textit{unitary transformation}. The state \(\ket{phi}\) of the system at the time \(t_1\) relates to the state in the system \(\ket{\phi'}\) at the time \(t_2\). This relation is provided by the unitary operator \(U\); this unitary operator depends only on the times \(t_1\) and \(t_2\), which can be expressed with
+The state of a quantum mechanical system (\(\ket{\phi}\)) will change with time, known as the \textit{unitary transformation}. The state \(\ket{\phi}\) of the system at the time \(t_1\) relates to the state in the system \(\ket{\phi'}\) at the time \(t_2\). This relation is provided by the unitary operator \(U\); this unitary operator depends only on the times \(t_1\) and \(t_2\), which can be expressed with
 
 \begin{equation}
   \label{uoevo}
@@ -353,14 +355,14 @@ This function, as it states, will create a rotor out three bivectors as its argu
 \end{figure}
 
 \subsubsection{Rotating the Multivector}
-Lastly, this function rotates the multivector according to the formula that has been mentioned above, that is the \(a' = RaR^\dagger\). This function receives two arguments, one for the rotor and one for the original multivector that needs to be rotated. This function works by multiply the rotor with the multivector, then multiply the result with the reverse of the rotor. The implementation is below.
+Lastly, this function rotates the multivector according to the formula that has been mentioned above, that is the \(a' = RaR^\dagger\). This function receives two arguments, one for the rotor and one for the original multivector that needs to be rotated. This function works by multiply the rotor with the multivector, then multiply the result with the reverse of the rotor. The implementation is on Figure~\eqref{fig:rotate}.
 
 \begin{figure}[h]
   \centering
-  \includegraphics[width=0.45\textwidth]{assets/make_rotor.png}
+  \includegraphics[width=0.45\textwidth]{assets/rotate.png}
   \captionsetup{justification=centering}
   \caption{Make Rotor in C\\Source: Author's Archive}
-  \label{fig:make_rot}
+  \label{fig:rotate}
 \end{figure}
 
 \subsection{Routines Related to Pauli Matrices}
@@ -372,16 +374,216 @@ This file does not contain any constants; the library it uses are \verb|math.h| 
 \subsubsection{Abstract Data Type}
 ADT (Abstract Data Type) included in \verb|pauli.h| is \verb|qubit| to represent the qubit which consists of two complex number \verb|c1| and \verb|c2|. In addition, there is \verb|mat2| to represent a 2 by 2 matrix that consists of two-dimensional array of \verb|double complex|.
 
-\subsubsection{Multiply Qubit with Matrix}
-This functionality is provided by the 
+\subsubsection{Multiply Matrix with Qubit}
+This functionality is provided by \verb|mat_mul_qubit| and consists of normal matrix-like multiplication, since qubit is viewed as 2 by 1 matrix. It returns the result of 2x2 matrix (mat2) multiplied by 2x1 matrix (qubit) which yields a qubit or a 2x1 matrix. The function is shows at Figure~\ref{fig:matmulqub}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/mat_mul_qubit.png}
+  \captionsetup{justification=centering}
+  \caption{Multiply Matrix with Qubit in C language\\Source: Author's Archive}
+  \label{fig:matmulqub}
+\end{figure}
+
+\subsubsection{Rotation Matrix for y-axis}
+Function related to this will produce the matrix to rotate in y-axis, receiving \(\theta\) as its rotation angle. It will also utilize the \verb|sin| and \verb|cos| functions from \verb|math.h|
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/rot_y.png}
+  \captionsetup{justification=centering}
+    \caption{Function to Produce Rotational Matrix in y-axis\\Source: Author's Archive}
+    \label{fig:roty}
+\end{figure}
+
+\subsubsection{Rotation Matrix for z-axis}
+Similar to the previous function which will return a matrix that will rotate in y-axis, \verb|rot_z| will also produce a rotation matrix in z-axis. Instead of using \verb|sin| and \verb|cos|, we uses \verb|cexp| from the library \verb|complex.h| to maximize accuracy.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/rot_z.png}
+  \captionsetup{justification=centering}
+    \caption{Function to Produce Rotational Matrix in z-axis\\Source: Author's Archive}
+    \label{fig:rotz}
+\end{figure}
+
+\subsection{Transform Qubit to Points in Bloch Sphere}
+This funcitonality is allowed by the procedure \verb|qubit_to_bloch| by using an input/output parameters. This will multiply the conjugate of the qubit and insert the real component to x, the imaginary component to y, and z will be \(z = |c_0|^2 - |c_1|^2\).
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/qubit_to_bloch.png}
+  \captionsetup{justification=centering}
+    \caption{Function to Transform Qubit to Bloch Sphere Points\\Source: Author's Archive}
+    \label{fig:qpbt}
+\end{figure}
 
 \subsection{Simulation Flow}
+The simulation will include several phases, those are initalization including csv file preparation, and then the three phases of rotation: to superposition, phase evolution, and the Pauli-X gate. It will include both the Pauli Matrix method and Bloch Sphere method. The simulation will prints the rotor, Pauli matrix, and calculating the error produced by the methods. The functions are available on \verb|simulation.c| and its header which also includes comments \verb|simulation.h|. The csv file created will include the phase or state (superposition, phase shift, or Pauli-X), step, x, y, z measured by the geometry algebra method, x, y, z measured by the Pauli matrix method, \(P\ket{0}\), and \(P\ket{1}\). 
+
+\subsubsection{Initialization}
+This step will inititate everything that will be needed in the simulation, including the csv file preparation, angles for every steps, unitary operator for every steps, and rotor for every steps.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/init_simul.png}
+  \captionsetup{justification=centering}
+    \caption{Initialize Variables in Simulation\\Source: Author's Archive}
+    \label{fig:init_simul}
+\end{figure}
+
+\subsubsection{Superposition}
+This is the step where we rotate the qubit on the Bloch sphere. In this phase, we went from the state \(\ket{0}\) to the superposition state \(\ket +\) via 90-degree rotation on z-x plane.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/sup-1.png}
+  \captionsetup{justification=centering}
+    \caption{90-degree Angle Rotation on z-x Plane\\Source: Author's Archive}
+    \label{fig:sup-1}
+\end{figure}
+
+\subsubsection{Phase Evolution on Equator}
+In this state, we will rotate the qubit on the equator. The \(P\ket 0\) and \(P \ket 1\) will remain unchanged (50\%); however, it will have different quantum information. 
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/pe-2.png}
+  \captionsetup{justification=centering}
+    \caption{Source Code for Phase Evolution\\Source: Author's Archive}
+    \label{fig:pe-2}
+\end{figure}
+
+\subsubsection{Pauli-X Gate}
+Here, the qubit will proceed to the state \(\ket 1\) via 90-degree rotation on z-x plane, similar to the superposition state. However, the qubit will now move to the south pole and end the simulation. 
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/px-3.png}
+  \captionsetup{justification=centering}
+    \caption{Source Code for Phase Evolution\\Source: Author's Archive}
+    \label{fig:px-3}
+\end{figure}
 
 \subsection{Benchmark Flow}
+To test the performance of both method (Pauli and Rotor), we perform a benchmark test with \verb|N = 1000000| and tiny angle \verb|tiny_angle = 0.001| to rotate the qubit around the Bloch sphere.
+
+\subsubsection{Geometry Algebra Benchmark}
+This benchmark is to measure the performance of the geometry algebra method. In this code, we record the initial time \verb|t1| and the final time \verb|t2| to calculate how long the operations take at a certain \verb|N| (In this benchmark, we use \verb|N = 1000000|). We calculate it by subtracting the final time with the initial time (\verb|t2 - t1|). The source code is shown at figure~\ref{fig:ga_bench}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/ga_bench.png}
+  \captionsetup{justification=centering}
+    \caption{Geometry Algebra Method Benchmark\\Source: Author's Archive}
+    \label{fig:ga_bench}
+\end{figure}
+
+\subsubsection{Pauli Matrix Benchmark}
+This benchmark is similar to the Geometry Algebra benchmark; after recording the initial time \verb|t3| and the final time \verb|t4|, we calculate the differences between the two times to find the time performance for this method.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/pauli_bench.png}
+  \captionsetup{justification=centering}
+    \caption{Pauli Matrix Method Benchmark\\Source: Author's Archive}
+    \label{fig:pauli_bench}
+\end{figure}
 
 \section{Results and Discussion}
+\subsection{Bloch Sphere Visualization}
+The C source code ran followed by the Python script yield the Bloch Sphere visualization on Figure~\ref{fig:bloch_res}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/bloch_sphere_result.png}
+  \captionsetup{justification=centering}
+    \caption{Bloch Sphere Visualization from the Code\\Source: Author's Archive}
+    \label{fig:bloch_res}
+\end{figure}
+
+On Figure~\ref{fig:bloch_res}, the qubit traveled from the z-positive axis (\(\ket 0\)) to the x-positive axis around the y-axis; this is the state where the qubit went to superposition. After that, it traveled around the z-axis to reach the x-negative (the phase evolution around equator), and then back to rotating around the y-axis, this time to reach the z-negative (the Pauli-X state). The results from both methods are identical, the lines coincide. This proof the isomorphism between Pauli matrices method and Bloch sphere.
+
+\subsection{Probability throughout Rotation}
+The probability of the qubit is changed with time, as shown in the Figure~\ref{fig:probabilities}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/probabilities.png}
+  \captionsetup{justification=centering}
+    \caption{Qubit Probabilities\\Source: Author's Archive}
+    \label{fig:probabilities}
+\end{figure}
+
+Observe that \(P(\ket 0) = 1\) in the initial state, and decreasing as the qubit traveled to the superposition. Likewise, the \(P(\ket 1) = 0\) due to the nature of probability. In the superposition state, \(P(\ket 0) = P(\ket 1) = 50\%\), implying that the qubit is in the equal superposition of both states. As the qubit travels around z-axis during the phase evolution, neither \(P(\ket 0)\) nor \(P(\ket 1)\) changes, because rotating around the z-axis does not change the possibility, though there are some changes on the quantum information. Lastly, during the Pauli-X state, \(P(\ket 0)\) decreased until it becomes 0 and \(P(\ket 1)\) increased until it becomes 1.
+
+\subsection{Error Evaluation}
+The C source code prints error after the simulation ends. The error was computed by calculating the Euclidean distance between vector from the geometry algebra method and from the Pauli matrix method. Results are shown in the Figure~\eqref{fig:err_calc}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/err_calc.png}
+  \captionsetup{justification=centering}
+    \caption{Error Calculation Result\\Source: Author's Archive}
+    \label{fig:err_calc}
+\end{figure}
+
+In the Figure~\eqref{fig:err_calc}, the error is found to be \(7.80 \times 10^{-16}\). The error is minuscule, therefore it can be ignored and it is proven that both methods works the same, further proving the isomorphism theory. The difference is not exactly 0.000... because the machine (computer) has limited floating-point precision. 
+
+Moreover, error per states are available at Table~\ref{tab:error_simulate}.
+
+\begin{table}[h]
+\caption{Error per States for Geometry Algebra Method}
+  \label{tab:error_simulate}
+  \centering
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Phase} & \textbf{Steps} & \textbf{Mean Error} & \textbf{Maximum Error} \\
+    \midrule
+    Superposition & 0 - 30 & \(2.04 \times 10^{-16}\) & \(3.51 \times 10^{-16}\) \\
+    Phase Shift & 31 - 60 & \(5.05 \times 10^{-16}\) & \(9.53 \times 10^{-16}\) \\
+    Pauli-X & 61 - 90 & \(6.78 \times 10^{-16}\) & \(8.29 \times 10^{-16}\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+At Table~\ref{tab:error_simulate}, it is shown that the mean error and maximum error are under \(10^{-15}\), further showing that the errors are insignificant and can be ignored. 
+
+\subsection{Benchmark Evaluation}
+Figure~\eqref{fig:bench_res} display the result of the benchmark test with \verb|N = 1000000|. Note that the result may be different for every runtime.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/bench_res.png}
+  \captionsetup{justification=centering}
+    \caption{Benchmark Result\\Source: Author's Archive}
+    \label{fig:bench_res}
+\end{figure}
+
+In this test, the Pauli matrix method is faster than the geometry algebra method by roughly 25-30 miliseconds and has almost the same rounding point error. This goes back and proves the isomorphism between the two methods and begs for more optimized version of the geometry algebra method. In this program/simulation, we use all eight components of the multivector to compute the bloch sphere points, therefore multiplying many unnecessarry components (naive calculation). The program might be developed further in the future to achieve more stable and efficient code.
 
 \section{Conclusion}
+This paper covers how there are many ways and tools to visualize how the universe (in this case, quantum physics) work. In the computer science field, the area that intersects quantum physics, that is the quantum computing with quantum bit in it, there are tools like Bloch sphere which assists scientists and student to visualize how quantum bit differs from the classical bit. In quantum physics, there are no certain condition; instead, there are probability of which state does the qubit in; which in the quantum bit symbolizes as \(P(\ket 0)\) and \(P(\ket 1)\).
+
+Bloch sphere has interesting concepts that can be simulated in broad language in programming field; in this paper, we try to simulate it using the C language. The result can be viewed using helper script in Python and every move or loop can be analyzed using the csv output file. This program also uses Makefile automation to make compiling easier. As for the result, the Bloch sphere rotor method in geometry algebra compares to the Pauli matrix method has the error of \(7.8 \times 10^{-16}\), indicating that the program has roughly same result on both methods.
+
+For the benchmark test, the geometry algebra is more inefficient than the Bloch sphere method due to naive calculation (25-30 miliseconds difference). There are a lot of things that could be adjusted, optimized, and improved from this program, such as removing unnecessary components and multiplication. However, the result and the drifts from the actual value for both methods are identical, proving further the isomorphism between Pauli matrix and Rotor. In conclusion, geometry algebra has a lot of intersection with many fields, for one of them is quantum physics; in this paper, quantum computing, quantum bit, and the Bloch sphere.
+
+\begin{center}
+  \textsc{Source Code}
+  \url{https://github.com/ajalku/for-the-uncertainty-to-witness}
+\end{center}
+
+\begin{center}
+  \textsc{Video Link at YouTube}
+
+  \url{https://youtu.be/bc3pb4VAYh8}
+\end{center}
+
+\begin{center}
+  \textsc{Acknowledgement}
+\end{center}
+The author would like to send all of her love and thank to God because she believes that Their love and blessings to her even when her faith is worse than any of Their other worshippers. The author would also thank her parents as they never give up on giving her the best life even when her thoughts are worse than any human being. Regarding this paper, she would also like to thank Dr. Rinaldi Munir for his enthusiasm in computer science and teaching, therefore his students are able to write their papers. Lastly, she would love to thank everyone around her to let her coexist and always support her no matter her physical and quantum condition. 
 
 \begin{thebibliography}{00}
 \bibitem{b1} National Institute of Standards and Technology, “Quantum Computing Explained,” NIST. [Online]. Available: https://www.nist.gov/quantum-information-science/quantum-computing-explained. [Accessed: Dec. 20, 2026].
@@ -403,9 +605,9 @@ This functionality is provided by the
 \begin{minipage}[t]{0.45\textwidth}
   \raggedleft
   Bandung, 22 Desember 2026\\[0.6em]
-  % \IfFileExist{signature.png}\includegraphics[width=0.65\textwidth]{signature.png}\\[0.6em]
+  \IfFileExists{assets/signature.png}{\raggedleft\includegraphics[width=0.65\textwidth]{assets/signature.png}\\
   \textbf{Ravinka Fathia Adinegara}\\
-  \textbf{NIM: 13525103}
+  \textbf{NIM: 13525103}}{\textit{hidden information}}
 \end{minipage}
 
 \end{document}
