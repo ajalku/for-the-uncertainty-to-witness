@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.14.0 (TeX Live 2022/dev/Debian)  (format=lualatex 2026.12.19)  22 DEC 2026 20:46
+This is LuaHBTeX, Version 1.14.0 (TeX Live 2022/dev/Debian)  (format=lualatex 2026.12.19)  22 DEC 2026 21:19
  restricted system commands enabled.
 **docs.tex
 (./docs.tex
@@ -724,19 +724,12 @@ File: assets/mult.png Graphic file (type png)
 <use assets/mult.png>
 Package luatex.def Info: assets/mult.png  used on input line 329.
 (luatex.def)             Requested size: 232.19843pt x 104.43042pt.
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-<assets/make_reverse.png, id=235, 700.6175pt x 151.56625pt>
+ [4<./assets/make_zero.png><./assets/mult.png>]
+<assets/make_reverse.png, id=250, 700.6175pt x 151.56625pt>
 File: assets/make_reverse.png Graphic file (type png)
 <use assets/make_reverse.png>
 Package luatex.def Info: assets/make_reverse.png  used on input line 340.
 (luatex.def)             Requested size: 232.19843pt x 50.23209pt.
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[4<./assets/make_zero.png>]
 <assets/make_rotor.png, id=252, 700.6175pt x 151.56625pt>
 File: assets/make_rotor.png Graphic file (type png)
 <use assets/make_rotor.png>
@@ -779,81 +772,68 @@ File: assets/qubit_to_bloch.png Graphic file (type png)
 <use assets/qubit_to_bloch.png>
 Package luatex.def Info: assets/qubit_to_bloch.png  used on input line 415.
 (luatex.def)             Requested size: 232.19843pt x 39.7137pt.
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[5<./assets/mult.png><./assets/make_reverse.png><./assets/make_rotor.png><./asse
-ts/rotate.png><./assets/mat_mul_qubit.png><./assets/rot_y.png><./assets/rot_z.pn
-g>]
-<assets/init_simul.png, id=277, 853.1875pt x 545.03625pt>
+[5<./assets/make_reverse.png><./assets/make_rotor.png><./assets/rotate.png><./as
+sets/mat_mul_qubit.png><./assets/rot_y.png><./assets/rot_z.png><./assets/qubit_t
+o_bloch.png>]
+<assets/init_simul.png, id=279, 853.1875pt x 545.03625pt>
 File: assets/init_simul.png Graphic file (type png)
 <use assets/init_simul.png>
 Package luatex.def Info: assets/init_simul.png  used on input line 429.
 (luatex.def)             Requested size: 232.19843pt x 148.33438pt.
-<assets/sup-1.png, id=278, 1240.635pt x 258.9675pt>
+<assets/sup-1.png, id=280, 1240.635pt x 258.9675pt>
 File: assets/sup-1.png Graphic file (type png)
 <use assets/sup-1.png>
 Package luatex.def Info: assets/sup-1.png  used on input line 440.
 (luatex.def)             Requested size: 232.19843pt x 48.4654pt.
-<assets/pe-2.png, id=279, 1240.635pt x 184.69pt>
+<assets/pe-2.png, id=281, 1240.635pt x 184.69pt>
 File: assets/pe-2.png Graphic file (type png)
 <use assets/pe-2.png>
 Package luatex.def Info: assets/pe-2.png  used on input line 451.
 (luatex.def)             Requested size: 232.19843pt x 34.56447pt.
-<assets/px-3.png, id=280, 1240.635pt x 202.7575pt>
+<assets/px-3.png, id=282, 1240.635pt x 202.7575pt>
 File: assets/px-3.png Graphic file (type png)
 <use assets/px-3.png>
 Package luatex.def Info: assets/px-3.png  used on input line 462.
 (luatex.def)             Requested size: 232.19843pt x 37.94577pt.
-<assets/ga_bench.png, id=282, 1240.635pt x 257.96375pt>
+<assets/ga_bench.png, id=284, 1240.635pt x 257.96375pt>
 File: assets/ga_bench.png Graphic file (type png)
 <use assets/ga_bench.png>
 Package luatex.def Info: assets/ga_bench.png  used on input line 476.
 (luatex.def)             Requested size: 232.19843pt x 48.27754pt.
-<assets/pauli_bench.png, id=283, 1240.635pt x 258.9675pt>
+<assets/pauli_bench.png, id=285, 1240.635pt x 258.9675pt>
 File: assets/pauli_bench.png Graphic file (type png)
 <use assets/pauli_bench.png>
 Package luatex.def Info: assets/pauli_bench.png  used on input line 487.
 (luatex.def)             Requested size: 232.19843pt x 48.4654pt.
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-<assets/bloch_sphere_result.png, id=285, 505.89pt x 505.89pt>
+<assets/bloch_sphere_result.png, id=287, 505.89pt x 505.89pt>
 File: assets/bloch_sphere_result.png Graphic file (type png)
 <use assets/bloch_sphere_result.png>
 Package luatex.def Info: assets/bloch_sphere_result.png  used on input line 499
 .
 (luatex.def)             Requested size: 232.19843pt x 232.20274pt.
 
+
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[6<./assets/qubit_to_bloch.png><./assets/init_simul.png><./assets/sup-1.png><./a
-ssets/pe-2.png><./assets/px-3.png><./assets/ga_bench.png>]
-<assets/probabilities.png, id=306, 578.16pt x 325.215pt>
+[6<./assets/init_simul.png><./assets/sup-1.png><./assets/pe-2.png><./assets/px-3
+.png><./assets/ga_bench.png><./assets/pauli_bench.png>]
+<assets/probabilities.png, id=308, 578.16pt x 325.215pt>
 File: assets/probabilities.png Graphic file (type png)
 <use assets/probabilities.png>
 Package luatex.def Info: assets/probabilities.png  used on input line 512.
 (luatex.def)             Requested size: 232.19843pt x 130.6097pt.
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-<assets/err_calc.png, id=308, 404.51125pt x 98.3675pt>
+<assets/err_calc.png, id=310, 404.51125pt x 98.3675pt>
 File: assets/err_calc.png Graphic file (type png)
 <use assets/err_calc.png>
 Package luatex.def Info: assets/err_calc.png  used on input line 525.
 (luatex.def)             Requested size: 232.19843pt x 56.4663pt.
-<assets/bench_res.png, id=313, 644.4075pt x 62.2325pt>
+<assets/bench_res.png, id=315, 644.4075pt x 62.2325pt>
 File: assets/bench_res.png Graphic file (type png)
 <use assets/bench_res.png>
 Package luatex.def Info: assets/bench_res.png  used on input line 557.
 (luatex.def)             Requested size: 232.19843pt x 22.42456pt.
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[7<./assets/pauli_bench.png><./assets/bloch_sphere_result.png><./assets/probabil
-ities.png><./assets/err_calc.png>]
+ [7<./assets/bloch_sphere_result.png><./assets/probabilities.png><./assets/err_c
+alc.png><./assets/bench_res.png>]
 Underfull \hbox (badness 1845) in paragraph at lines 592--593
 []\TU/TeXGyreTermes(0)/m/n/8 R. Mu-nir, ”Perkalian Ge-ometri (Bagian 1),” [O
 n-line]. Avail-able:
@@ -883,7 +863,7 @@ Underfull \hbox (badness 4132) in paragraph at lines 593--594
 cessed: Dec.
  []
 
-<assets/signature.png, id=334, 364.36125pt x 198.7425pt>
+<assets/signature.png, id=335, 364.36125pt x 198.7425pt>
 File: assets/signature.png Graphic file (type png)
 <use assets/signature.png>
 Package luatex.def Info: assets/signature.png  used on input line 610.
@@ -899,7 +879,7 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[8<./assets/bench_res.png><./assets/signature.png>] (./docs.aux)
+[8<./assets/signature.png>] (./docs.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
@@ -913,10 +893,10 @@ Here is how much of LuaTeX's memory you used:
  683 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 52 attribute, 55 glue_spec
 , 52 attribute_list, 1 write nodes
-   avail lists: 2:1021,3:453,4:72,5:1491,6:99,7:18049,8:59,9:1389,10:21,11:1486
+   avail lists: 2:1013,3:456,4:68,5:1491,6:96,7:18049,8:57,9:1387,10:21,11:1486
  36848 multiletter control sequences out of 65536+600000
  114 fonts using 13497263 bytes
- 68i,14n,84p,802b,358s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 68i,14n,84p,802b,380s stack positions out of 5000i,500n,10000p,200000b,80000s
 </usr/share/texmf/fonts/opentype/public/lm/lmmono10-regular.otf></usr/share/texm
 f/fonts/opentype/public/tex-gyre/texgyretermes-bold.otf></usr/share/texmf/fonts/
 opentype/public/tex-gyre/texgyretermes-bolditalic.otf></usr/share/texmf/fonts/op
@@ -935,7 +915,7 @@ ype1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
 lic/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
 onts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
 cmsy9.pfb>
-Output written on docs.pdf (8 pages, 1187790 bytes).
+Output written on docs.pdf (8 pages, 1187932 bytes).
 
 PDF statistics: 430 PDF objects out of 1000 (max. 8388607)
  341 compressed objects within 4 object streams
