@@ -1,5 +1,9 @@
 *.o
 *.exe
+*.deb
 
 bloch_benchmark
 bloch_benchmark.exe
+
+signature.png
+signature.jpg
