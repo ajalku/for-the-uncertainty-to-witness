@@ -19,7 +19,7 @@ void simulate(void) {
 
   double d_theta1 = (pi / 2) / steps;
   double d_theta2 = pi / steps;
-  double d_theta3 = (pi / 2) / steps;
+  double d_theta3 = -(pi / 2) / steps;
 
   multivector dR1 = make_rotor(0, 0, 1, d_theta1);
   multivector dR2 = make_rotor(1, 0, 0, d_theta2);
