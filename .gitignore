@@ -1,6 +1,7 @@
 *.o
 *.exe
 *.deb
+*.pdf
 
 bloch_benchmark
 bloch_benchmark.exe
