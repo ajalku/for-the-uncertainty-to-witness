@@ -106,8 +106,9 @@ void benchmark(void) {
   clock_t t3 = clock();
   for (int i = 0; i < N; i++) {
     q_bench = mat_mul_qubit(U_bench, q_bench);
-    qubit_to_bloch(q_bench, &mx, &my, &mz);
   }
+
+  qubit_to_bloch(q_bench, &mx, &my, &mz);
   clock_t t4 = clock();
   double time_mat_ms = ((double)(t4 - t3) / CLOCKS_PER_SEC) * 1000;
   double norm_mat = sqrt(mx * mx + my * my + mz * mz);
