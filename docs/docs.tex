@@ -6,21 +6,25 @@
 \usepackage{fontspec}
 \setmainfont{TeX Gyre Termes}
 
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyfoot[L]{Makalah IF2123 Aljabar Linear dan Geometri -- Teknik Informatika ITB -- Semester 1 Tahun 2026/2027}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts,physics}
-\usepackage{algorithmic}
 \usepackage{graphicx}
+\usepackage{caption}
 \usepackage{textcomp}
 \usepackage{xcolor}
+\usepackage{hyperref}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \begin{document}
 
-\title{Modeling Qubit Superposition on Bloch's Sphere: Application of Rotor and Geometry Multiplication\\
+\title{Modeling Qubit Superposition on Bloch Sphere: Application of Rotor and Geometry Multiplication\\
 }
 
 \author{
@@ -46,207 +50,346 @@ bloch sphere, quantum computing, geometric algebra, qubit superposition
 
 \section{Introduction}
 % Researchers have been discussing and developing technology towards quantum computing; postulating that classical computers will be outpaced by quantum computers at organizing complex processes and solving problems in a more efficient way. Scientist published papers that quantum computers may have advantages compared to classical computers, referred to as "quantum advantages", claiming that, on certain tasks, they might outdo classical computers. Quantum computing is heavily related to qubit or quantum bit.
-Reasearchers have been discussing and developing technology towards quantum computing, claiming that it has advantages compared to classical computer, referred to as "quantum advantages" [1]. There are concepts rely under quantum computing, one of them is qubit (quantum bit). Quantum bit system, in this context, single quantum bit or two-level bit system, has two states in its system, referred to as \(\ket{0}\) and \(\ket{1}\). There are several ways to represent these two states, consider the standard Dirac Notation (Bra-Ket), Column Vector (Hilbert Space), and Pauli Matrices which uses the imaginary number \(i\).
+Researchers have been discussing and developing technology towards quantum computing, claiming that it has advantages compared to classical computer, referred to as "quantum advantages" [1]. There are concepts rely under quantum computing, one of them is qubit (quantum bit). Quantum bit system, in this context, single quantum bit or two-level bit system, has two states in its system, referred to as \(\ket{0}\) and \(\ket{1}\). There are several ways to represent these two states, consider the standard Dirac Notation (Bra-Ket), Column Vector (Hilbert Space), and Pauli Matrices which uses the imaginary number \(i\).
 
 However, there are several problems hidden under these representation. They cannot depict the system in the 3D Euclidean Geometry. Moreover, the Column Vector and Pauli Matrices has global phase factors that is redundant--it does not have physical effect on the qubit. Additionally, as quantum physics is a difficult concept to grasp, the quantum bit system as states is difficult to understand.
 
-One of the well-known tool that covers this problem is the Bloch Sphere representation. Named after the physician Felix Bloch, this tool can visualize the qubit state; the qubit states are represented as coordinates of point on the sphere's surface. The properties of two-level qubit states are often found as difficult to understand. Visualization by Bloch Sphere can be a crucial path to understand a single-qubit state, which includes the operations that can be solved using single-qubit gates and the mixed state through the density matrix [2].
+One of the well-known tool that covers this problem is the Bloch Sphere representation. Named after the physician Felix Bloch, this tool can visualize the qubit state; the qubit states are represented as coordinates of point on the sphere's surface. The properties of two-level qubit states are often found as difficult to understand. Visualization by Bloch Sphere can be a crucial path to understand a single-qubit state, which includes the operations that can be solved using single-qubit gates and the mixed state through the density matrix.
 
-In this paper, we will walk through the intuitive geometric formula--qubit modeling and visualization of three-steps qubit evolution (Superposition, Phase Shift, and Pauli-X) on Bloch Sphere, borrowing the rotor and bivector concept from geometry algebra without relying on complex and abstract imaginary number (\(i\)). Furthermore, this paper will demonstrates the implementation of simulation engine with C language without specific external library. Lastly, this paper will evaluate the performance of the Bloch Sphere engine simulation in C language compared to the performance of Pauli Matrices or Complex Matrices method.
+In this paper, we will walk through the intuitive geometric formula--qubit modeling and visualization of three-steps qubit evolution (Superposition, Phase Shift, and Pauli-X) on Bloch Sphere, borrowing the rotor and bivector concept from geometry algebra without relying on complex and abstract imaginary number (\(i\)). Furthermore, this paper will demonstrates the implementation of simulation engine with C language without specific external library. Lastly, this paper will evaluate the performance of the Bloch Sphere engine simulation in C language compared to the performance of Pauli Matrices or Complex Matrices method. The performance will be based on time, norm, and drift.
 
-This paper will consists of Introduction, Theoretical Framework and Related Literature, Implementation, Results and Discussion, and lastly, Conclusion.
-
-
-
-\subsection{Maintaining the Integrity of the Specifications}
-
-The IEEEtran class file is used to format your paper and style the text. All margins, 
-column widths, line spaces, and text fonts are prescribed; please do not 
-alter them. You may note peculiarities. For example, the head margin
-measures proportionately more than is customary. This measurement 
-and others are deliberate, using specifications that anticipate your paper 
-as one part of the entire proceedings, and not as an independent document. 
-Please do not revise any of the current designations.
+This paper will consists of Introduction (this section) which will be introducing the Bloch Sphere and its advantages, Theoretical Framework and Related Literature which will covers theories related to Bloch Sphere such as quantum computing and geometry algebra, Implementation which will elaborate the simulation engine of Bloch Sphere in C language, Results and Discussion which will uncover and analyze the result of the simulation engine, and lastly, Conclusion.
 
 \section{Theoretical Framework}
 
+\subsection{Qubit Representation and Bloch Sphere}\label{AA}
+In scientific paper, representation can be inferred in numerous different way. Content such as equations, photos, table, graphs, and even text are constructed together creating meanings that is assembled through a multimodal process. Some researchers have found or created different ways to represent the quantum bit. One of them is the visual-graphical method or namely Bloch Sphere. As mentioned above, there are other variety of representation in this field; for example, Richard Feynman introduced the "arrow" formalism, or the Circle Notation [2]. Below is the mathematical representation of the qubit using symbol referred to as ket (\(\ket{}\)) or \textit{Dirac Notation}.
 
-\subsection{Abbreviations and Acronyms}\label{AA}
-Define abbreviations and acronyms the first time they are used in the text, 
-even after they have been defined in the abstract. Abbreviations such as 
-IEEE, SI, MKS, CGS, ac, dc, and rms do not have to be defined. Do not use 
-abbreviations in the title or heads unless they are unavoidable.
-
-\subsection{Units}
-\begin{itemize}
-\item Use either SI (MKS) or CGS as primary units. (SI units are encouraged.) English units may be used as secondary units (in parentheses). An exception would be the use of English units as identifiers in trade, such as ``3.5-inch disk drive''.
-\item Avoid combining SI and CGS units, such as current in amperes and magnetic field in oersteds. This often leads to confusion because equations do not balance dimensionally. If you must use mixed units, clearly state the units for each quantity that you use in an equation.
-\item Do not mix complete spellings and abbreviations of units: ``Wb/m\textsuperscript{2}'' or ``webers per square meter'', not ``webers/m\textsuperscript{2}''. Spell out units when they appear in text: ``. . . a few henries'', not ``. . . a few H''.
-\item Use a zero before decimal points: ``0.25'', not ``.25''. Use ``cm\textsuperscript{3}'', not ``cc''.)
-\end{itemize}
-
-\subsection{Equations}
-Number equations consecutively. To make your 
-equations more compact, you may use the solidus (~/~), the exp function, or 
-appropriate exponents. Italicize Roman symbols for quantities and variables, 
-but not Greek symbols. Use a long dash rather than a hyphen for a minus 
-sign. Punctuate equations with commas or periods when they are part of a 
-sentence, as in:
 \begin{equation}
-a+b=\gamma\label{eq}
+  \label{eq:dirac}
+  \ket{\Psi} = \alpha\ket{0} + \beta\ket{1}
 \end{equation}
 
-Be sure that the 
-symbols in your equation have been defined before or immediately following 
-the equation. Use ``\eqref{eq}'', not ``Eq.~\eqref{eq}'' or ``equation \eqref{eq}'', except at 
-the beginning of a sentence: ``Equation \eqref{eq} is . . .''
+  Qubit itself is a mathematical object that has certain specific properties. Qubit has state--a possible one, those are \(\ket{0}\) and \(\ket{1}\). Equation~\eqref{eq:dirac} is the linear combination of states, also known as superposition. In the equation, there are coefficient \(\alpha\) and \(\beta\) which both are complex numbers; state of qubit can also be thought as a vector in a two-dimensional complex vector space. In Equation~\eqref{eq:dirac}, there are \(\ket{0}\) and \(\ket{1}\); the special states which denotes the \textit{computational basis state}. For the vector space, these two will form an orthonormal basis.
 
-\subsection{\LaTeX-Specific Advice}
+Unlike the classical bit, there is not a way to determine the quantum state of a qubit, even with the existence of \(\ket{\alpha}\) and \(\ket{\beta}\) in the equation. However, we may extracts information through those coefficient, that is \textit{probability}. When we try to measure a qubit, we can obtain either the result 0 that has the probability of \(|\alpha|^2\) or the result 1 that has the probability of \(|\beta|^2\). Due to the nature of probability that must sums to 1, \(|\alpha|^2 + |\beta|^2 = 1\). If we view this probability in the geometrical way, this can be interpreted as the condition where the qubit's state is normalized to 1. Therefore, a qubit state in general is a unit vector in a complex vector space that has two dimensions.
 
-Please use ``soft'' (e.g., \verb|\eqref{Eq}|) cross references instead
-of ``hard'' references (e.g., \verb|(1)|). That will make it possible
-to combine sections, add equations, or change the order of figures or
-citations without having to go through the file line by line.
+As mentioned in the former section, the uncertain characteristics of qubit is counterintuitive as we human live in a world that can be explained using the classical physics and everything can be measured exactly, like the classical bit--it is either 0 or 1 and no in-between. When it comes to qubit, it can only exist in a \textit{continum} of states between \(\ket{0}\) and \(\ket{1}\) up until it is observed. We can only measure qubit as a probability. To illustrate, Equation~\eqref{eq:example_state} is an example for a qubit's state. 
 
-Please don't use the \verb|{eqnarray}| equation environment. Use
-\verb|{align}| or \verb|{IEEEeqnarray}| instead. The \verb|{eqnarray}|
-environment leaves unsightly spaces around relation symbols.
+\begin{equation}
+  \label{eq:example_state}
+  \frac{1}{\sqrt 2} \ket{0} + \frac{1}{\sqrt 2} \ket{1}
+\end{equation}
 
-Please note that the \verb|{subequations}| environment in {\LaTeX}
-will increment the main equation counter even when there are no
-equation numbers displayed. If you forget that, you might write an
-article in which the equation numbers skip from (17) to (20), causing
-the copy editors to wonder if you've discovered a new method of
-counting.
+When we calculate the probability of 0, it will yield \(|1/\sqrt{2}|^2\) or fifty percent, and the same goes for the probability of 1 [3].
 
-{\BibTeX} does not work by magic. It doesn't get the bibliographic
-data from thin air but from .bib files. If you use {\BibTeX} to produce a
-bibliography you must send the .bib files. 
+Observe that the \(|\alpha|^2 + |\beta|^2 = 1\). Thus, the Equation~\eqref{eq:dirac} can be rewritten as
 
-{\LaTeX} can't read your mind. If you assign the same label to a
-subsubsection and a table, you might find that Table I has been cross
-referenced as Table IV-B3. 
+\begin{equation}
+  \label{eq:dir_re}
+  \ket{\psi} = e^{i\gamma} \left(\cos{\frac \theta 2 \ket{0}} + e^{i\phi}\sin{\frac \theta 2 \ket{1}}\right),
+\end{equation}
 
-{\LaTeX} does not have precognitive abilities. If you put a
-\verb|\label| command before the command that updates the counter it's
-supposed to be using, the label will pick up the last counter to be
-cross referenced instead. In particular, a \verb|\label| command
-should not go before the caption of a figure or a table.
+\noindent with \(\theta\), \(\phi\), and \(\gamma\) as real numbers. We may ignore the factor \(e^{i\phi}\) which located at the front of the equation as even if it may has effects, its effects cannot be observed. Therefore, we may rewrite Equation~\eqref{eq:dir_re} as
 
-Do not use \verb|\nonumber| inside the \verb|{array}| environment. It
-will not stop equation numbers inside \verb|{array}| (there won't be
-any anyway) and it might stop a wanted equation number in the
-surrounding equation.
+\begin{equation}
+  \label{eq:dir_re2}
+  \ket{\psi} = \left(\cos{\frac \theta 2 \ket{0}} + e^{i\phi}\sin{\frac \theta 2 \ket{1}}\right)
+\end{equation}
 
-\subsection{Some Common Mistakes}\label{SCM}
-\begin{itemize}
-\item The word ``data'' is plural, not singular.
-\item The subscript for the permeability of vacuum $\mu_{0}$, and other common scientific constants, is zero with subscript formatting, not a lowercase letter ``o''.
-\item In American English, commas, semicolons, periods, question and exclamation marks are located within quotation marks only when a complete thought or name is cited, such as a title or full quotation. When quotation marks are used, instead of a bold or italic typeface, to highlight a word or phrase, punctuation should appear outside of the quotation marks. A parenthetical phrase or statement at the end of a sentence is punctuated outside of the closing parenthesis (like this). (A parenthetical sentence is punctuated within the parentheses.)
-\item A graph within a graph is an ``inset'', not an ``insert''. The word alternatively is preferred to the word ``alternately'' (unless you really mean something that alternates).
-\item Do not use the word ``essentially'' to mean ``approximately'' or ``effectively''.
-\item In your paper title, if the words ``that uses'' can accurately replace the word ``using'', capitalize the ``u''; if not, keep using lower-cased.
-\item Be aware of the different meanings of the homophones ``affect'' and ``effect'', ``complement'' and ``compliment'', ``discreet'' and ``discrete'', ``principal'' and ``principle''.
-\item Do not confuse ``imply'' and ``infer''.
-\item The prefix ``non'' is not a word; it should be joined to the word it modifies, usually without a hyphen.
-\item There is no period after the ``et'' in the Latin abbreviation ``et al.''.
-\item The abbreviation ``i.e.'' means ``that is'', and the abbreviation ``e.g.'' means ``for example''.
-\end{itemize}
-An excellent style manual for science writers is \cite{b7}.
+where \(\theta\) and \(\phi\) can be defined as a point on the unit three-dimensional sphere. The sphere, on the Figure~\ref{fig:bloch_sphere} is commonly known as Bloch sphere; which allows scientists to visualize the state of a two-level qubit. There are many operations on single qubit that can be described inside the Bloch sphere.
 
-\subsection{Authors and Affiliations}\label{AAA}
-\textbf{The class file is designed for, but not limited to, six authors.} A 
-minimum of one author is required for all conference articles. Author names 
-should be listed starting from left to right and then moving down to the 
-next line. This is the author sequence that will be used in future citations 
-and by indexing services. Names should not be listed in columns nor group by 
-affiliation. Please keep your affiliations as succinct as possible (for 
-example, do not differentiate among departments of the same organization).
+\begin{figure}
+  \centering
+  \includegraphics[width=0.4\textwidth]{assets/bloch_sphere.png}
+  \captionsetup{justification=centering}
+  \caption{Representation of a qubit on Bloch Sphere\\Source: M. A. Nielsen \& I. L. Chuang}
+  \label{fig:bloch_sphere}
+\end{figure}
 
-\subsection{Identify the Headings}\label{ITH}
-Headings, or heads, are organizational devices that guide the reader through 
-your paper. There are two types: component heads and text heads.
+Expression of the points on the surface of the Bloch sphere can be represented in Cartesian coordinates.
 
-Component heads identify the different components of your paper and are not 
-topically subordinate to each other. Examples include Acknowledgments and 
-References and, for these, the correct style to use is ``Heading 5''. Use 
-``figure caption'' for your Figure captions, and ``table head'' for your 
-table title. Run-in heads, such as ``Abstract'', will require you to apply a 
-style (in this case, italic) in addition to the style provided by the drop 
-down menu to differentiate the head from the text.
+\begin{equation}
+  \label{eq:cart_bloch}
+  (x,y,z) = (\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)
+\end{equation}
 
-Text heads organize the topics on a relational, hierarchical basis. For 
-example, the paper title is the primary text head because all subsequent 
-material relates and elaborates on this one topic. If there are two or more 
-sub-topics, the next level head (uppercase Roman numerals) should be used 
-and, conversely, if there are not at least two sub-topics, then no subheads 
-should be introduced.
+\noindent or explicitly, it can also be expressed as
 
-\subsection{Figures and Tables}\label{FAT}
-\paragraph{Positioning Figures and Tables} Place figures and tables at the top and 
-bottom of columns. Avoid placing them in the middle of columns. Large 
-figures and tables may span across both columns. Figure captions should be 
-below the figures; table heads should appear above the tables. Insert 
-figures and tables after they are cited in the text. Use the abbreviation 
-``Fig.~\ref{fig}'', even at the beginning of a sentence.
+\begin{equation}
+  \label{eq:cart_imre}
+  \begin{aligned}
+    x &= \alpha \beta^* + \alpha^* \beta = 2Re(\alpha^*\beta) \\
+    y &= 2Im(\alpha^*\beta) \\
+    z &= |\alpha|^2 - |\beta|^2
+  \end{aligned}
+\end{equation}
 
-\begin{table}[htbp]
-\caption{Table Type Styles}
-\begin{center}
-\begin{tabular}{|c|c|c|c|}
-\hline
-\textbf{Table}&\multicolumn{3}{|c|}{\textbf{Table Column Head}} \\
-\cline{2-4} 
-\textbf{Head} & \textbf{\textit{Table column subhead}}& \textbf{\textit{Subhead}}& \textbf{\textit{Subhead}} \\
-\hline
-copy& More table copy$^{\mathrm{a}}$& &  \\
-\hline
-\multicolumn{4}{l}{$^{\mathrm{a}}$Sample of a Table footnote.}
-\end{tabular}
-\label{tab1}
-\end{center}
-\end{table}
+Therefore, the probability of 0 (\(P(\ket{0})\)) and the probability of 1 (\(P(\ket{1})\)) can be measured with
 
-Figure Labels: Use 8 point Times New Roman for Figure labels. Use words 
-rather than symbols or abbreviations when writing Figure axis labels to 
-avoid confusing the reader. As an example, write the quantity 
-``Magnetization'', or ``Magnetization, M'', not just ``M''. If including 
-units in the label, present them within parentheses. Do not label axes only 
-with units. In the example, write ``Magnetization (A/m)'' or ``Magnetization 
-\{A[m(1)]\}'', not just ``A/m''. Do not label axes with a ratio of 
-quantities and units. For example, write ``Temperature (K)'', not 
-``Temperature/K''.
+\begin{equation}
+  \label{prob_qubit}
+  \begin{aligned}
+    P(\ket{0}) &= |\alpha|^2 &= \frac {1 + z} 2 \\
+    P(\ket{1}) &= |\beta|^2 &= \frac {1 - z} 2
+  \end{aligned}
+\end{equation}
 
-\section*{Acknowledgment}
+\subsection{Qubit Evolution}
+The state of a quantum mechanical system (\(\ket{\phi}\)) will change with time, known as the \textit{unitary transformation}. The state \(\ket{phi}\) of the system at the time \(t_1\) relates to the state in the system \(\ket{\phi'}\) at the time \(t_2\). This relation is provided by the unitary operator \(U\); this unitary operator depends only on the times \(t_1\) and \(t_2\), which can be expressed with
 
-The preferred spelling of the word ``acknowledgment'' in America is without 
-an ``e'' after the ``g''. Avoid the stilted expression ``one of us (R. B. 
-G.) thanks $\ldots$''. Instead, try ``R. B. G. thanks$\ldots$''. Put sponsor 
-acknowledgments in the unnumbered footnote on the first page.
+\begin{equation}
+  \label{uoevo}
+  \ket{\phi'} = U\ket{\phi}
+\end{equation}.
 
-\section*{References}
+In order to be referred as unitary, an operator \(U\) must have the characteristic \(U^\dagger U = I\); it is also the characteristic that must be occupied by a matrix to be called unitary. A unitary operator must also satisfy \(UU^\dagger = 1\). There are various unitary operator that we can use, one of them is the Pauli matrices. Pauli matrices, consists of four matrices, are matrices with 2 rows and 2 columns. Four of the matrices are shown in Equation~\eqref{pauli_mat}
 
-Please number citations consecutively within brackets \cite{b1}. The 
-sentence punctuation follows the bracket \cite{b2}. Refer simply to the reference 
-number, as in \cite{b3}---do not use ``Ref. \cite{b3}'' or ``reference \cite{b3}'' except at 
-the beginning of a sentence: ``Reference \cite{b3} was the first $\ldots$''
+\begin{equation}
+  \label{pauli_mat}
+  \begin{aligned}
+    \sigma_0 &\equiv i \equiv \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} \\
+      \sigma_1 &\equiv \sigma_x \equiv x \equiv \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix} \\
+        \sigma_2 &\equiv \sigma_y \equiv y \equiv \begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix} \\
+          \sigma_3 &\equiv \sigma_z \equiv z \equiv \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix} \\
+  \end{aligned}
+\end{equation}
 
-Number footnotes separately in superscripts. Place the actual footnote at 
-the bottom of the column in which it was cited. Do not put footnotes in the 
-abstract or reference list. Use letters for table footnotes.
+Besides Pauli matrices, we may find other unitary operator, such as the \textit{Hadamard gate}, which can be represented by \(H\). Hadamard gate has the characteristics \(H\ket{0} \equiv \frac{(\ket{0} + \ket{1})}{\sqrt 2}\) and \(H\ket{1} \equiv \frac{(\ket{0} - \ket{1})}{\sqrt 2}\). There are also phase gate which we denote as \(S\) and \(\pi/8\) gate which we denote as \(T\)
 
-Unless there are six authors or more give all authors' names; do not use 
-``et al.''. Papers that have not been published, even if they have been 
-submitted for publication, should be cited as ``unpublished'' \cite{b4}. Papers 
-that have been accepted for publication should be cited as ``in press'' \cite{b5}. 
-Capitalize only the first word in a paper title, except for proper nouns and 
-element symbols.
+\begin{equation}
+  \label{gates}
+  \begin{aligned}
+    H = \frac 1 {\sqrt 2} \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}; \;\;
+    S = \begin{bmatrix} 1 & 0 \\ 0 & i \end{bmatrix}; \;\;
+    T = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} \;\;
+  \end{aligned}
+\end{equation}.
 
-For papers published in translation journals, please give the English 
-citation first, followed by the original foreign-language citation \cite{b6}.
+We acknowledge that the state of a quantum mechanical system changes with time and the two states on the two times can be related by a unitary operator. This evolution of the state related to time (in a closed quantum system) can also be described by the \textit{Schr\"odinger equation} [3],
+
+\begin{equation}
+  \label{sch_eq}
+  i\hbar \frac{d\ket{\phi}}{dt} = H\ket{\phi}
+\end{equation}
+
+When exponentiated, the Pauli matrices pave the way to the three useful classes of unitary matrices. Here, they are called the \textit{rotation operator} on the axes \textit{\^x, \^y,} and \textit{\^z}. Those can be expressed hereby.
+
+  \begin{equation}
+    \begin{gathered}
+      R_x(\theta) \equiv e^{-i\theta X/2} = \cos{\frac{\theta}{2}}I - i\sin{\frac{\theta}2X} = \\
+        \begin{bmatrix} \cos{\frac{\theta}{2}} & -i\sin{\frac{\theta}{2}} \\ -i\sin{\frac{\theta}{2}} & \cos{\frac{\theta}{2}} \end{bmatrix}
+    \end{gathered}
+  \end{equation}
+  \begin{equation}
+    \begin{gathered}
+      R_y(\theta) \equiv e^{-i\theta Y/2} = \cos{\frac{\theta}{2}}I - i\sin{\frac{\theta}2Y} = \\
+        \begin{bmatrix} \cos{\frac{\theta}{2}} & -\sin{\frac{\theta}{2}} \\ \sin{\frac{\theta}{2}} & \cos{\frac{\theta}{2}} \end{bmatrix}
+    \end{gathered}
+  \end{equation}
+  \begin{equation}
+    \begin{gathered}
+      R_z(\theta) \equiv e^{-i\theta Z/2} = \cos{\frac{\theta}{2}}I - i\sin{\frac{\theta}2Z} = \\
+        \begin{bmatrix} e^{-i\theta/2} & 0 \\ 0 & e^{i\theta/2}\end{bmatrix}
+    \end{gathered}
+\end{equation}
+
+If \(U\) is a unitary operation on a two-level qubit. We can construct \(U\) using arbitrary real numbers \(\alpha\), \(\beta\), \(\gamma\), and \(\delta\) that satisfy
+
+\begin{equation}
+  \label{eq:zydecompos}
+  U = e^{i\alpha}R_z(\beta)R_y(\gamma)R_x(\delta)
+\end{equation}
+
+as \(U\) is unitary: its rows and columns are orthonormal [2]. Then, we can express \(U\) as
+
+\begin{equation}
+  \label{proofU}
+  U = 
+  \begin{bmatrix}
+    e^{i(\alpha - \beta/2 - \gamma/2)}\cos{\gamma/2} & -e^{i(\alpha - \beta/2 + \gamma/2)}\sin{\gamma/2} \\
+    e^{i(\alpha + \beta/2 - \gamma/2)}\sin{\gamma/2} & e^{i(\alpha + \beta/2 + \gamma/2)}\cos{\gamma/2}
+  \end{bmatrix}.
+\end{equation}
+
+\subsection{Geometry Algebra and Geometry Multiplication}
+On geometry algebra, \textit{multivector} is an object that contains other objects that is a result of geometry multiplication, such as scalar, vector, bivector, and so forth. We can apply general operations such as addition and multiplication on multivector as we can apply it to other geometry objects. On every dimension \(R^n\), the multivector contains every geometry object that exists in lower dimension \(n-1, n-2, \dots, 0\). For example, multivector on \(R^2\) contains scalar, vector, and bivector. On the other hand, multivector on \(R^3\) has everything in multivector on \(R^2\): scalar, vector, and bivector, and trivector in addition. This applies to multivector in every dimensions.
+
+On every dimensions, for multivector, there is the highest element called \textit{pseudoscalar}. Elements on geometry algebra have grades: grade-0 for scalar, grade-1 for vector, grade-2 for bivector, grade-3 for trivector, and so on for higher elements. The grade of pseudoscalar corresponds to the dimension of the space. For example, on \(R^2\), the pseudoscalar, with the dimension of two is \(e_1 \wedge e_2\) with the symbol \(\wedge\) is called "wedge" and the operation is the outer product [4].
+
+The outer product is multiplication of two vector and is not commutative (\(a \wedge b = -b \wedge a\)). While it may seems similar to the cross product (\(a \times b\)), the difference relies on the products of the operations. The cross product will yield a vector that is orthogonal to \(a\) and \(b\), whereas the outer product will result in a positive or negative area with magnitude and counter-clockwise direction. It has the noncommutative characteristic, distributive characteristic (\(a \wedge (b + c) = a \wedge b + a \wedge c\)), and \(||a \wedge a|| = ||a|| \: ||a|| \sin 0 = 0\) [5].
+
+Another crucial operation on geometry algebra is the geometry multiplication itself. It is applied to a multivector which contains scalar, area, and volume; the geometry multiplication will result in scalar and vector. Geometry multiplication is defined as
+
+\begin{equation}
+  \label{eq:gm}
+  ab = a \cdot b + a \wedge b
+\end{equation}
+
+We can see that the noncommutative character of outer product can be utilize to yield something similar to \(i^2\). Consider a bivector \(B = e_1 \wedge e_2\) with \(e_1\) and \(e_2\) are vectors. If we multiply \(B\) by itself, we will get \(-1\).
+
+\begin{math}
+  \begin{aligned}
+    (e_1 \wedge e_2)^2 &= (e_1 \wedge e_2)(e_1 \wedge e_2) \\
+    &= e_1e_2e_1e_2 \\
+    &= -e_1e_1e_2e_2 \\
+    &= -e_1^2e_2^2 \\
+    &= -1^21^2 \\
+    &= -1
+  \end{aligned}
+\end{math}
+
+Therefore, we will get Equation~\eqref{eq:iop}
+
+\begin{equation}
+  \label{eq:iop}
+  B^2 = (e_1 \wedge e_2)^2 = -1 = i^2
+\end{equation}
+
+Equation~\eqref{eq:iop} is a proof the geometry algebra is related to complex numbers and can rotate on vector space with dimension of \(n\) [4].
+
+\subsection{Rotor}
+Before elaborate on rotor, we must first understand rotation first. In geometry algebra, a rotation in the plane produced by two unit vectors \(m\) and \(n\) is obtained by successive reflections in the (hyper)planes that is perpendicular to both \(m\) and \(n\). The product of the successive reflections then rotate through \(2\theta\) in the \(m \wedge n\) plane, in which \(m \cdot n = \cos(\theta)\).
+
+To get to rotation of an object \(a\), we first form a first reflection with \(b = -mam\) and then make the second reflection to achieve \(c = -nbn = -n(-mam)n = nmamn\). In this case, we can define a variable R with the property of
+
+\begin{equation}
+  \label{eq:rot}
+  R = nm
+\end{equation}
+
+and we can write the product of the rotation as
+
+\begin{equation}
+  \label{eq:sandwrot}
+  c = RaR^\dagger .
+\end{equation}
+
+The transformation \(a\) to \(RaR^\dagger\) is a general way to perform rotations. This law can be applied on any vector space in any dimension; therefore, this can also be applied for any grade of multivector. This object, \(R\), is what we called a \textit{rotor}; it is one of the most crucial object in the geometric algebra in term of application [6].
+
+\subsection{Isomorphism in Pauli Algebra and Geometry Algebra}
+If we look closely, there are similarities between Pauli matrices and the algebra in 3D geometry. The geometry multiplication has noncommutative property \(e_{12} = -e_{21}\) and that \(e_{1}^2 = e_{2}^2 = e_{3}^2 = 1\). Consider the Pauli matrices
+
+ \begin{equation}
+  \label{pauli_mat2}
+  \begin{aligned}
+      \sigma_1 &\equiv \sigma_x \equiv x \equiv \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix} \\
+        \sigma_2 &\equiv \sigma_y \equiv y \equiv \begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix} \\
+          \sigma_3 &\equiv \sigma_z \equiv z \equiv \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix} \\
+  \end{aligned}
+\end{equation}
+
+If we multiply two of the matrices together, we will find that the Pauli matrices has the \textit{anticommute} property, expressed by
+
+\begin{equation}
+  \label{eq:iso-non-com}
+  \sigma_1\sigma_2 = -\sigma_2\sigma_1
+\end{equation}
+
+\noindent which also applied to other combination such as \(\sigma_3\sigma_1\) and \(\sigma_2\sigma_3\). We can also see that all of the matrices, if multiplied by itself, will result to identity matrix [6].
+
+\begin{equation}
+  \label{eq:iso-ident}
+  \sigma_1^2 = \sigma_2^2 = \sigma_3^2 = I
+\end{equation}
+
+These Pauli matrices property can correspond with the geometry algebra property. The anticommute property expressed in equation~\eqref{eq:iso-non-com} is related to \(e_{12} = -e_{21}\) and the property in equation~\eqref{eq:iso-ident} is related to the property of geometry algebra \(e_1^2 = e_2^2 = e_3^2 = 1\).
+
+\section{Methodology}
+\subsection{Architecture}
+This simulation engine was developed using mix of C language, Python language, and Makefile automation. C language was chosen because it has fast and efficient in term of time and memory. C language is also one of the most optimal language to measure algorithmic complexity (benchmark). Python language plays a little role in this simulation; since we need a way to visualize the result produced by the C program (in this case, the csv file), we choose Python as it is the most flexible language to visualize and make plots for the Bloch Sphere. Lastly, the Makefile automation was made for easier compile as the architecture of this program consists of multiple files with more than one language.
+
+\subsection{Routines Related to Bloch Sphere}
+Routines related to Bloch Sphere are available in the file \verb|bloch.c| and its header in \verb|bloch.h|. The routines included are \verb|make_zero| to intiate the multivector, \verb|mult| to multiply two multivectors, \verb|make_reverse| to make a conjugate of a multivector, \verb|make_rotor| to create a rotor out of three bivector and an angle \(\theta\), then \verb|rotate| to rotate the multivector using rotor that has been made. However, before we delve into each routines, we must look at the structure of the structure of the library, constants, and the abstract data type included in this C file and its header.
+
+\subsubsection{Library and Constants}
+The library needed for these functions are \verb|math.h| as we need routines like \verb|sqrt|, \verb|sin|, and \verb|cos|. We will also need \verb|stdio.h| to use the functions such as \verb|printf| and the \verb|main| function, but it will be used later in the simulation. We only use one constant and that is the \verb|pi| which has the value of \verb|3.1415926535|.
+
+\subsubsection{Abstract Data Type}
+The ADT (abstract data type) used here is \verb|multivector| which consists of \verb|s| to represent the scalar (grade-0) component, \verb|e1|, \verb|e2|, \verb|e3| to represent the vector (grade-1) component, \verb|e12|, \verb|e23|, \verb|31| to represent the bivector (grade-2) component, and \verb|e123| to represent the trivector (grade-3) component or the pseudoscalar.
+
+\subsubsection{Initialization of Multivector}
+The initialization of the multivector is performed by the function \verb|make_zero|. It returns a multivector with all-zero components, thus it will not have garbage value inside of it. Fig~\ref{fig:make_zero} is the code implemented in C.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/make_zero.png}
+  \captionsetup{justification=centering}
+  \caption{Initialization of Multivector in C\\Source: Author's Archive}
+  \label{fig:make_zero}
+\end{figure} 
+
+\subsubsection{Multivector Multiplication}
+The multiplication of the multivector is implemented inside the function \verb|mult| which requires two multivectors that will be multiplied as arguments. This function does not change any of the multivector that is used as the arguments. It returns a new multivector as the result. The code implemented in C is shown at Figure~\ref{fig:mult}. 
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/mult.png}
+  \captionsetup{justification=centering}
+  \caption{Multiplication of Multivector in C\\Source: Author's Archive}
+  \label{fig:mult}
+\end{figure} 
+
+\subsubsection{Make Reverse (Conjugate) of a Multivector}
+In this function, make a reverse of a multivector. To make a reverse of a multivector, we multiply every objects inside it with -1, except the scalar component. This function also does not change the multivector that is used as the argument. The code implemented in C is shown at Figure~\ref{fig:conj}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/make_reverse.png}
+  \captionsetup{justification=centering}
+  \caption{Make Reverse of a Multivector in C\\Source: Author's Archive}
+  \label{fig:conj}
+\end{figure} 
+
+\subsubsection{Creating Rotor}
+This function, as it states, will create a rotor out three bivectors as its arguments. It also receives \(\theta\) as the last argument. This function will create a new multivector and change its scalar component with \(\cos(\theta/2)\) and its bivectors with corresponding bivectors on the arguments, multiply it with \(-1\), and multiply it with \(\sin(\theta/2)\). Implementation is available at Figure~\ref{fig:make_rot}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/make_rotor.png}
+  \captionsetup{justification=centering}
+  \caption{Make Rotor in C\\Source: Author's Archive}
+  \label{fig:make_rot}
+\end{figure}
+
+\subsubsection{Rotating the Multivector}
+Lastly, this function rotates the multivector according to the formula that has been mentioned above, that is the \(a' = RaR^\dagger\). This function receives two arguments, one for the rotor and one for the original multivector that needs to be rotated. This function works by multiply the rotor with the multivector, then multiply the result with the reverse of the rotor. The implementation is below.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/make_rotor.png}
+  \captionsetup{justification=centering}
+  \caption{Make Rotor in C\\Source: Author's Archive}
+  \label{fig:make_rot}
+\end{figure}
+
+\subsection{Routines Related to Pauli Matrices}
+Routines related to the Pauli Matrices was made as a comparison to the routines related to Bloch Sphere. The routines are available in file \verb|pauli.c| and its header containing comments in file \verb|pauli.h|. The routines available are \verb|mat_mul_qubit| to multiply matrix with qubit, \verb|rot_y| to produce rotation matrix for y-axis, \verb|rot_z| to yield rotation matrix for z-axis, and \verb|qubit_to_bloch| to calculate the bloch coordinates.
+
+\subsubsection{Library}
+This file does not contain any constants; the library it uses are \verb|math.h| to utilize the \verb|sin| and \verb|cos| function, and library \verb|complex.h| to make use of several functions such as \verb|cexp|, \verb|creal|, \verb|cimag|, and \verb|conj|. We also need the complex library to access the complex data type.
+
+\subsubsection{Abstract Data Type}
+ADT (Abstract Data Type) included in \verb|pauli.h| is \verb|qubit| to represent the qubit which consists of two complex number \verb|c1| and \verb|c2|. In addition, there is \verb|mat2| to represent a 2 by 2 matrix that consists of two-dimensional array of \verb|double complex|.
+
+\subsubsection{Multiply Qubit with Matrix}
+This functionality is provided by the 
+
+\subsection{Simulation Flow}
+
+\subsection{Benchmark Flow}
+
+\section{Results and Discussion}
+
+\section{Conclusion}
 
 \begin{thebibliography}{00}
 \bibitem{b1} National Institute of Standards and Technology, “Quantum Computing Explained,” NIST. [Online]. Available: https://www.nist.gov/quantum-information-science/quantum-computing-explained. [Accessed: Dec. 20, 2026].
+\bibitem{b2} L. Qerimi, S. Malone, E. Rexigel, S. Mehlhase, J. Kuhn, and S. Küchemann, "Exploring the mechanisms of qubit representations and introducing a new category system for visual representations: results from expert rating," EPJ Quantum Technology, vol. 12, no. 1, September 2024. doi: https://doi.org/10.48550/arXiv.2409.17197.
+\bibitem{b3} M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th Anniversary ed. Cambridge, U.K.: Cambridge University Press, 2010.
+\bibitem{b4} R. Munir, "Perkalian Geometri (Bagian 1)," [Online]. Available: https://informatika.stei.itb.ac.id/~rinaldi.munir/AljabarGeometri/2025-2026/Algeo-30-Perkalian-Geometri-Bagian1-2025.pdf. [Accessed: Dec. 21, 2026].
+\bibitem{b5} R. Munir, "Aljabar Geometri (Bagian 1)," [Online]. Available: https://informatika.stei.itb.ac.id/~rinaldi.munir/AljabarGeometri/2025-2026/Algeo-28-Aljabar-Geometri-Bagian1-2025.pdf. [Accessed: Dec. 21, 2026].
+\bibitem{b6} C. Doran and A. Lasenby, Geometric Algebra for Physicists. Cambridge, U.K.: Cambridge University Press, 2003.
 \end{thebibliography}
 
 \begin{center}
@@ -256,18 +399,13 @@ citation first, followed by the original foreign-language citation \cite{b6}.
 
 \vspace{1.2em}
 
-\noindent\hfill
-\begin{minipage}[t]{0.55\textwidth}
-  \begin{flushright}
-    Bandung, 22 Desember 2026\\[0.6em]
-    % \includegraphics[width=0.55\textwidth]{signature.png}\\[0.6em]
-    \textbf{Ravinka Fathia Adinegara}\\
-    \textbf{NIM: 13525103}
-  \end{flushright}
+\par\noindent\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \raggedleft
+  Bandung, 22 Desember 2026\\[0.6em]
+  % \IfFileExist{signature.png}\includegraphics[width=0.65\textwidth]{signature.png}\\[0.6em]
+  \textbf{Ravinka Fathia Adinegara}\\
+  \textbf{NIM: 13525103}
 \end{minipage}
-
-\vspace{12pt}
-\color{red}
-IEEE conference templates contain guidance text for composing and formatting conference papers. Please ensure that all template text is removed from your conference paper prior to submission to the conference. Failure to remove the template text from your paper may result in your paper not being published.
 
 \end{document}
