@@ -60,7 +60,7 @@ One of the well-known tool that covers this problem is the Bloch Sphere represen
 
 In this paper, we will walk through the intuitive geometric formula--qubit modeling and visualization of three-steps qubit evolution (Superposition, Phase Shift, and Pauli-X) on Bloch Sphere, borrowing the rotor and bivector concept from geometry algebra without relying on complex and abstract imaginary number (\(i\)). Furthermore, this paper will demonstrates the implementation of simulation engine with C language without specific external library. Lastly, this paper will evaluate the performance of the Bloch Sphere engine simulation in C language compared to the performance of Pauli Matrices or Complex Matrices method. The performance will be based on time, norm, and drift.
 
-This paper will consists of Introduction (this section) which will be introducing the Bloch Sphere and its advantages, Theoretical Framework and Related Literature which will covers theories related to Bloch Sphere such as quantum computing and geometry algebra, Implementation which will elaborate the simulation engine of Bloch Sphere in C language, Results and Discussion which will uncover and analyze the result of the simulation engine, and lastly, Conclusion.
+This paper will consists of Introduction (this section) which will be introducing the Bloch Sphere and its advantages, Theoretical Framework which will covers theories related to Bloch Sphere such as quantum computing and geometry algebra, Implementation which will elaborate the simulation engine of Bloch Sphere in C language, Results and Discussion which will uncover and analyze the result of the simulation engine, and lastly, Conclusion.
 
 \section{Theoretical Framework}
 
@@ -92,7 +92,7 @@ Observe that the \(|\alpha|^2 + |\beta|^2 = 1\). Thus, the Equation~\eqref{eq:di
   \ket{\psi} = e^{i\gamma} \left(\cos{\frac \theta 2 \ket{0}} + e^{i\phi}\sin{\frac \theta 2 \ket{1}}\right),
 \end{equation}
 
-\noindent with \(\theta\), \(\phi\), and \(\gamma\) as real numbers. We may ignore the factor \(e^{i\phi}\) which located at the front of the equation as even if it may has effects, its effects cannot be observed. Therefore, we may rewrite Equation~\eqref{eq:dir_re} as
+\noindent with \(\theta\), \(\phi\), and \(\gamma\) as real numbers. We may ignore the factor \(e^{i\gamma}\) which located at the front of the equation as even if it may has effects, its effects cannot be observed. Therefore, we may rewrite Equation~\eqref{eq:dir_re} as
 
 \begin{equation}
   \label{eq:dir_re2}
@@ -164,7 +164,7 @@ Besides Pauli matrices, we may find other unitary operator, such as the \textit{
   \begin{aligned}
     H = \frac 1 {\sqrt 2} \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}; \;\;
     S = \begin{bmatrix} 1 & 0 \\ 0 & i \end{bmatrix}; \;\;
-    T = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} \;\;
+      T = \begin{bmatrix} 1 & 0 \\ 0 & e^{i\pi/4} \end{bmatrix} \;\;
   \end{aligned}
 \end{equation}.
 
@@ -567,7 +567,7 @@ This paper covers how there are many ways and tools to visualize how the univers
 
 Bloch sphere has interesting concepts that can be simulated in broad language in programming field; in this paper, we try to simulate it using the C language. The result can be viewed using helper script in Python and every move or loop can be analyzed using the csv output file. This program also uses Makefile automation to make compiling easier. As for the result, the Bloch sphere rotor method in geometry algebra compares to the Pauli matrix method has the error of \(7.8 \times 10^{-16}\), indicating that the program has roughly same result on both methods.
 
-For the benchmark test, the geometry algebra is more inefficient than the Bloch sphere method due to naive calculation (25-30 miliseconds difference). There are a lot of things that could be adjusted, optimized, and improved from this program, such as removing unnecessary components and multiplication. However, the result and the drifts from the actual value for both methods are identical, proving further the isomorphism between Pauli matrix and Rotor. In conclusion, geometry algebra has a lot of intersection with many fields, for one of them is quantum physics; in this paper, quantum computing, quantum bit, and the Bloch sphere.
+For the benchmark test, the geometry algebra is more inefficient than the Pauli matrix due to naive calculation (25-30 miliseconds difference). There are a lot of things that could be adjusted, optimized, and improved from this program, such as removing unnecessary components and multiplication. However, the result and the drifts from the actual value for both methods are identical, proving further the isomorphism between Pauli matrix and Rotor. In conclusion, geometry algebra has a lot of intersection with many fields, for one of them is quantum physics; in this paper, quantum computing, quantum bit, and the Bloch sphere.
 
 \begin{center}
   \textsc{Source Code}
@@ -577,13 +577,13 @@ For the benchmark test, the geometry algebra is more inefficient than the Bloch 
 \begin{center}
   \textsc{Video Link at YouTube}
 
-  \url{https://youtu.be/bc3pb4VAYh8}
+  \url{https://youtu.be/utU0RFxSuDc?si=dbVWLes29iZgiOvu}
 \end{center}
 
 \begin{center}
   \textsc{Acknowledgement}
 \end{center}
-The author would like to send all of her love and thank to God because she believes that Their love and blessings to her even when her faith is worse than any of Their other worshippers. The author would also thank her parents as they never give up on giving her the best life even when her thoughts are worse than any human being. Regarding this paper, she would also like to thank Dr. Rinaldi Munir for his enthusiasm in computer science and teaching, therefore his students are able to write their papers. Lastly, she would love to thank everyone around her to let her coexist and always support her no matter her physical and quantum condition. 
+The author would like to send all of her love and thank to God because she believes that They always give Their love and blessings to her even when her faith is worse than any of Their other worshippers. The author would also thank her parents as they never give up on giving her the best life even when her thoughts are worse than any human being (Mother, I am loved even when I am narrow and decaying). Regarding this paper, she would also like to thank Dr. Rinaldi Munir for his enthusiasm in computer science and teaching, therefore his students are able to write their papers. Lastly, she would love to thank everyone around her to let her coexist and always support her no matter her physical and quantum condition. 
 
 \begin{thebibliography}{00}
 \bibitem{b1} National Institute of Standards and Technology, “Quantum Computing Explained,” NIST. [Online]. Available: https://www.nist.gov/quantum-information-science/quantum-computing-explained. [Accessed: Dec. 20, 2026].
