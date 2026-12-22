@@ -5,7 +5,7 @@ This project visualize qubit on Bloch sphere for three phase (Superposition, Pha
 ## How to run
 Make sure you have `gcc` installed and several python libraries `pandas`, `numpy`, and `matplotlib`
 ```
-make,         # includes all the other commands
+make          # includes all the other commands
 make run      # run executable file
 make build    # build executable file
 make plot     # run python script
